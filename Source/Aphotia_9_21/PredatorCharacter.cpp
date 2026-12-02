@@ -267,11 +267,11 @@ void APredatorCharacter::UpdateBehaviorTimer(float DeltaTime)
 
 	if (BehaviorTimer > 0.0f)
 	{
+		AddMovementInput(
+			GetActorForwardVector(),
+			OrbitSpeed * DeltaTime
+		);
 		return;
-	}
-	else
-	{
-		UGameplayStatics::PlaySoundAtLocation(GetWorld(), stageTransitionSFX, GetActorLocation());
 	}
 
 
@@ -295,6 +295,7 @@ void APredatorCharacter::UpdateBehaviorTimer(float DeltaTime)
 			Stage1MinBehaviorTime,
 			Stage1MaxBehaviorTime
 		);
+		UGameplayStatics::PlaySoundAtLocation(GetWorld(), stageTransitionSFX, GetActorLocation());
 
 		break;
 	}
@@ -309,6 +310,8 @@ void APredatorCharacter::UpdateBehaviorTimer(float DeltaTime)
 			TargetStage = EPredatorStage::Stage3;
 			CurrentStage = EPredatorStage::Stage3;
 			RandomizePredatorPosition();
+
+			UGameplayStatics::PlaySoundAtLocation(GetWorld(), attackStageSFX, GetActorLocation());
 		}
 		else {
 			RandomizePredatorPosition();

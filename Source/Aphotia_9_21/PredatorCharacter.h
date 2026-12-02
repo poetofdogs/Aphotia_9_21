@@ -145,6 +145,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Predator|Attack")
 	USoundBase* stageTransitionSFX;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Predator|Attack")
+	USoundBase* attackStageSFX;
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Predator|Attack")
 	void OnPredatorAttack(float Damage);
